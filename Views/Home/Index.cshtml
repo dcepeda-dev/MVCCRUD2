@@ -1,0 +1,47 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Video de Fondo</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+    <style>
+        body {
+            margin: 0; /* Elimina márgenes */
+            height: 100vh; /* Asegúrate de que el cuerpo ocupe toda la altura de la ventana */
+            overflow: hidden; /* Evita el desplazamiento si el video es más grande que la ventana */
+        }
+
+        .video-bg {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            z-index: -1; /* Coloca el video detrás del contenido */
+            transform: translate(-50%, -50%); /* Centra el video */
+        }
+
+        .content {
+            position: absolute; /* Cambia a absolute para centrarlo correctamente */
+            top: 40%; /* Coloca el contenido en el medio */
+            left: 50%; /* Coloca el contenido en el medio */
+            transform: translate(-50%, -50%); /* Ajusta para centrarlo */
+            z-index: 1; /* Asegúrate de que el contenido esté encima del video */
+            color: white; /* Asegúrate de que el texto sea visible */
+            text-align: center;
+            padding: 20px; /* Espacio alrededor del texto */
+        }
+    </style>
+</head>
+<body>
+    <video class="video-bg" poster="https://mdbootstrap.com/img/Photos/Others/background.jpg" playsinline autoplay muted loop>
+        <source src="https://mdbootstrap.com/img/video/Lines-min.mp4" type="video/mp4">
+    </video>
+
+    <div class="content">
+        <h1>Bienvenidos nombre()</h1>
+        <p>ejemplos.........................................</p>
+    </div>
+</body>
+</html>

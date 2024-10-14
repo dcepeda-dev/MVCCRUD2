@@ -1,0 +1,150 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - MVCCRUD</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/MVCCRUD.styles.css" asp-append-version="true" />
+</head>
+
+<style>
+    .navbar-name {
+        color: white !important; /* Cambia el color de la marca a blanco */
+        font-size: 1.5rem; /* Aumenta el tamaño de la fuente de la marca */
+    }
+
+    /* Estilos para el video de fondo */
+    title {
+        color: #fff; /* Color del texto de los enlaces a blanco */
+    }
+
+    /* Color y tamaño de los enlaces del navbar */
+    .navbar-light .navbar-nav .nav-link {
+        color: #fff; /* Color del texto de los enlaces a blanco */
+        font-size: 1.2rem; /* Aumenta el tamaño de la fuente */
+    }
+
+    .navbar-brand {
+        color: #fff; /* Color del texto de la marca a blanco */
+        font-size: 1.5rem; /* Aumenta el tamaño de la fuente de la marca */
+    }
+
+    .navbar-toggler {
+        border: none; /* Elimina el borde del botón del navbar */
+    }
+
+    .navbar .nav-link:hover {
+        color: #007bff; /* Cambiar color al pasar el ratón */
+    }
+
+    /* Ajustar el estilo del pie de página */
+    .footer {
+        background-color: transparent; /* Fondo transparente */
+        padding: 20px 0; /* Espaciado del pie de página */
+        text-align: center; /* Centrar el texto */
+        color: #fff; /* Color del texto a blanco */
+    }
+
+    .border-top {
+        border-top: none !important; /* Elimina el borde superior */
+    }
+
+    .navbar-transparent {
+        background-color: rgba(255, 255, 255, 0); /* Transparente */
+        border: none; /* Elimina el borde del navbar */
+        box-shadow: none; /* Elimina cualquier sombra */
+    }
+
+    /* Estilos para el video de fondo */
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    video {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        min-width: 100%;
+        min-height: 100%;
+        z-index: -1;
+    }
+
+    /* Quitar bordes y sombras del navbar */
+    .navbar {
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    /* Quitar bordes y sombras del footer */
+    .footer {
+        border-top: none !important;
+        box-shadow: none !important;
+    }
+
+    /* Cambiar el color del texto a blanco solo en la página de Index */
+    .text-white {
+        color: #fff !important;
+    }
+
+        /* Cambiar color de los enlaces a blanco */
+        .text-white a {
+            color: #fff !important;
+        }
+</style>
+<body class="@((ViewContext.RouteData.Values["controller"].ToString() == "Home" && ViewContext.RouteData.Values["action"].ToString() == "Index") ? "text-white" : "")">
+    <header>
+        <!-- Aplicar clase transparente solo en Index -->
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light @((ViewContext.RouteData.Values["action"].ToString() == "Index") ? "navbar-transparent" : "bg-white") border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">MVCCRUD</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Usuarios" asp-action="Index">Usuarios</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Solo mostrar el video en la vista de Index -->
+    @if (ViewContext.RouteData.Values["action"].ToString() == "Index" && ViewContext.RouteData.Values["controller"].ToString() == "Home")
+    {
+        <video autoplay muted loop>
+            <source src="~/path-to-your-video.mp4" type="video/mp4">
+        </video>
+    }
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <!-- <div class="container">
+            &copy; 2024 - MVCCRUD - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>-->
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
